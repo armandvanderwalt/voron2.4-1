@@ -1,0 +1,86 @@
+[mcu tool0]
+canbus_uuid: 52ec5329bc6b
+
+[extruder]
+step_pin: tool0: PD0
+dir_pin: !tool0: PD1
+enable_pin: !tool0: PD2
+heater_pin: tool0: PB13
+sensor_pin: tool0: PA3
+sensor_type: EPCOS 100K B57560G104F
+
+full_steps_per_rotation: 200
+microsteps: 32
+rotation_distance: 4.63332849
+nozzle_diameter: 0.400
+filament_diameter: 1.750
+
+control: pid
+
+pid_Kp: 38.790
+pid_Ki: 17.239
+pid_Kd: 21.820
+
+min_temp: 0
+max_temp: 300
+
+max_extrude_only_distance: 105
+
+[tmc2209 extruder]
+uart_pin: tool0: PA15
+run_current: 0.6
+stealthchop_threshold: 0
+interpolate: false
+driver_TBL: 0
+driver_HEND: 6
+driver_HSTRT: 7
+driver_TOFF: 4
+
+[heater_fan T0_hotend_fan]
+pin: tool0: PA1
+heater: extruder
+heater_temp: 50.0
+
+[fan_generic T0_partfan]
+pin: tool0: PA0
+
+[gcode_macro T0]
+variable_color: ""
+gcode:
+  SELECT_TOOL T=0
+
+[filament_switch_sensor T0]
+switch_pin: tool0:PB5
+pause_on_runout: True
+
+
+[neopixel T0]
+pin: tool0:PD3
+color_order: GRB
+chain_count: 3
+initial_RED: 0.0
+initial_GREEN: 0.5
+initial_BLUE: 0.0
+
+[tool T0]
+tool_number: 0
+extruder: extruder
+fan: T0_partfan
+
+detection_pin: ^!tool0:PB6
+
+gcode_x_offset: 0
+gcode_y_offset: 0
+gcode_z_offset: 0
+
+params_park_x: 8
+params_park_y: 1
+params_park_z: 295
+
+params_input_shaper_type_x: '2hump_ei'
+params_input_shaper_freq_x: 90.2
+params_input_shaper_damping_ratio_x: 0.01
+params_input_shaper_type_y: 'mzv'
+params_input_shaper_freq_y: 45.6
+params_input_shaper_damping_ratio_y: 0.01  
+
